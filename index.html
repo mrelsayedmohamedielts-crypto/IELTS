@@ -1,0 +1,837 @@
+
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">أ. Elsayed Mohamed | كورسات IELTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0a1628;--navy2:#0f2044;--gold:#c9a84c;--gold2:#f0c040;--white:#f5f0e8;--text:#d4cfc7;--green:#25D366;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+  .view{display:none;min-height:100vh;}
+  .view.active{display:block;}
+  nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(10,22,40,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-logo{font-size:1.1rem;font-weight:900;color:var(--gold);letter-spacing:1px;cursor:pointer;}
+  .nav-logo span{color:var(--white);}
+  .nav-links{display:flex;gap:24px;align-items:center;}
+  .nav-links a{color:var(--text);text-decoration:none;font-size:.9rem;font-weight:600;transition:.2s;cursor:pointer;}
+  .nav-links a:hover{color:var(--gold);}
+  .btn-login{background:var(--gold);color:var(--navy);border:none;padding:8px 20px;border-radius:6px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s;}
+  .btn-login:hover{background:var(--gold2);}
+  .hero{min-height:100vh;background:linear-gradient(135deg,#0a1628 0%,#0f2044 50%,#0a1628 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:80px;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(201,168,76,.08) 0%,transparent 70%);}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:60px 60px;}
+  .hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:60px 40px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .hero-badge{display:inline-block;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold);padding:6px 16px;border-radius:20px;font-size:.82rem;font-weight:700;margin-bottom:20px;animation:fadeUp .6s ease both;}
+  .hero h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.3;animation:fadeUp .7s ease .1s both;}
+  .hero h1 em{font-style:normal;color:var(--gold);display:block;}
+  .hero-sub{margin-top:16px;font-size:1rem;color:var(--text);line-height:1.7;animation:fadeUp .7s ease .2s both;}
+  .hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .7s ease .3s both;}
+  .btn-wa{background:var(--green);color:#fff;padding:12px 28px;border-radius:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:1rem;text-decoration:none;display:flex;align-items:center;gap:8px;transition:.2s;}
+  .btn-wa:hover{filter:brightness(1.1);transform:translateY(-2px);}
+  .btn-outline{border:2px solid var(--gold);color:var(--gold);padding:12px 28px;border-radius:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:1rem;background:transparent;cursor:pointer;transition:.2s;}
+  .btn-outline:hover{background:rgba(201,168,76,.1);}
+  .hero-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.25);border-radius:20px;padding:36px;animation:fadeUp .8s ease .2s both;}
+  .score-display{text-align:center;margin-bottom:24px;}
+  .teacher-avatar-wrap{position:relative;width:140px;height:140px;margin:0 auto 12px;}
+  .teacher-avatar-img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:none;}
+  .teacher-avatar-icon{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--navy2),#1a3060);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:3.5rem;}
+  .stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .stat-box{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:14px;text-align:center;}
+  .stat-num{font-size:1.5rem;font-weight:900;color:var(--gold);}
+  .stat-txt{font-size:.75rem;color:var(--text);margin-top:2px;}
+  section{padding:80px 40px;max-width:1200px;margin:0 auto;}
+  .section-tag{color:var(--gold);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;margin-bottom:12px;}
+  .section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;margin-bottom:16px;}
+  .section-sub{color:var(--text);font-size:.95rem;line-height:1.7;max-width:600px;}
+  .divider{width:60px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px 0 32px;border-radius:2px;}
+  .courses-bg{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 50%,var(--navy) 100%);padding:80px 0;}
+  .courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:40px;}
+  .course-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);border-radius:16px;padding:28px;transition:.3s;position:relative;overflow:hidden;}
+  .course-card::before{content:'';position:absolute;top:0;right:0;width:80px;height:80px;background:radial-gradient(circle,rgba(201,168,76,.15) 0%,transparent 70%);}
+  .course-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3);}
+  .course-icon{width:50px;height:50px;border-radius:12px;background:rgba(201,168,76,.12);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px;}
+  .course-title{font-size:1.1rem;font-weight:700;margin-bottom:10px;}
+  .course-desc{font-size:.88rem;color:var(--text);line-height:1.6;margin-bottom:16px;}
+  .course-price{font-size:1.1rem;font-weight:900;color:var(--gold);}
+  .course-price span{font-size:.8rem;color:var(--text);font-weight:400;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .about-img-box{position:relative;}
+  .about-avatar-wrap{width:100%;aspect-ratio:4/5;border-radius:20px;background:linear-gradient(135deg,var(--navy2),#1a3060);border:2px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .about-avatar-img{width:100%;height:100%;object-fit:cover;display:none;}
+  .about-avatar-icon{font-size:5rem;}
+  .about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:var(--navy);padding:16px 24px;border-radius:12px;font-weight:900;font-size:.9rem;text-align:center;box-shadow:0 8px 24px rgba(201,168,76,.3);}
+  .qual-list{list-style:none;margin-top:24px;}
+  .qual-list li{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;font-size:.95rem;color:var(--text);}
+  .qual-list li::before{content:'✓';color:var(--gold);font-weight:900;min-width:20px;margin-top:2px;}
+  .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px;}
+  .test-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.15);border-radius:14px;padding:24px;}
+  .test-stars{color:var(--gold);margin-bottom:12px;font-size:1.1rem;}
+  .test-text{font-size:.9rem;color:var(--text);line-height:1.6;margin-bottom:16px;}
+  .test-name{font-weight:700;font-size:.9rem;}
+  .test-score{color:var(--gold);font-size:.82rem;}
+  .contact-bar{background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.06));border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:48px;text-align:center;max-width:800px;margin:0 auto 80px;}
+  .contact-bar h2{font-size:1.8rem;font-weight:900;margin-bottom:12px;}
+  .contact-bar p{color:var(--text);margin-bottom:28px;font-size:1rem;}
+  .wa-number{font-size:1.6rem;font-weight:900;color:var(--gold);direction:ltr;display:block;margin-bottom:24px;}
+  footer{background:#060e1a;border-top:1px solid rgba(201,168,76,.1);padding:32px 40px;text-align:center;color:var(--text);font-size:.85rem;}
+  .wa-float{position:fixed;bottom:28px;left:28px;z-index:999;background:var(--green);border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;box-shadow:0 4px 20px rgba(37,211,102,.4);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}50%{box-shadow:0 4px 30px rgba(37,211,102,.7);}}
+  .login-page{min-height:100vh;background:linear-gradient(135deg,#060e1a 0%,#0a1628 100%);display:flex;align-items:center;justify-content:center;padding:100px 20px 40px;}
+  .login-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.25);border-radius:24px;padding:48px 40px;width:100%;max-width:420px;}
+  .login-logo{text-align:center;margin-bottom:32px;}
+  .login-logo .big-i{font-size:2.5rem;font-weight:900;color:var(--gold);}
+  .login-logo p{color:var(--text);font-size:.9rem;margin-top:6px;}
+  .login-title{font-size:1.3rem;font-weight:900;margin-bottom:8px;}
+  .login-sub{color:var(--text);font-size:.85rem;margin-bottom:28px;}
+  .form-group{margin-bottom:20px;}
+  .form-label{display:block;font-size:.85rem;font-weight:700;margin-bottom:8px;color:var(--white);}
+  .form-input{width:100%;padding:12px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);border-radius:10px;color:var(--white);font-family:'Cairo',sans-serif;font-size:.95rem;outline:none;transition:.2s;}
+  .form-input:focus{border-color:var(--gold);background:rgba(201,168,76,.08);}
+  .hint-text{font-size:.75rem;color:rgba(201,168,76,.7);margin-top:6px;}
+  .btn-submit{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:10px;color:var(--navy);font-family:'Cairo',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;transition:.2s;margin-top:8px;}
+  .btn-submit:hover{opacity:.9;transform:translateY(-1px);}
+  .error-msg{background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.3);border-radius:8px;padding:10px 14px;font-size:.85rem;color:#ff8080;margin-bottom:16px;display:none;}
+  .success-msg{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);border-radius:8px;padding:10px 14px;font-size:.85rem;color:#5dff9a;margin-bottom:16px;display:none;}
+  .back-link{text-align:center;margin-top:20px;font-size:.85rem;color:var(--text);}
+  .back-link a{color:var(--gold);cursor:pointer;text-decoration:none;}
+  .dashboard-page{min-height:100vh;background:var(--navy);padding-top:80px;}
+  .dash-inner{max-width:1000px;margin:0 auto;padding:40px;}
+  .dash-title{font-size:1.5rem;font-weight:900;margin-bottom:8px;}
+  .dash-sub{color:var(--text);margin-bottom:32px;}
+  .zoom-section-title{font-size:1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  .zoom-section-title::before{content:'';display:inline-block;width:4px;height:18px;background:var(--gold);border-radius:2px;}
+  .zoom-list{display:flex;flex-direction:column;gap:14px;}
+  .zoom-item{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .zoom-name{font-weight:700;margin-bottom:4px;}
+  .zoom-time{font-size:.83rem;color:var(--text);}
+  .btn-zoom{background:#2D8CFF;color:#fff;padding:10px 22px;border:none;border-radius:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s;}
+  .btn-zoom:hover{opacity:.85;}
+  .empty-zoom{text-align:center;padding:60px;color:var(--text);font-size:.95rem;}
+  .empty-zoom .icon{font-size:3rem;margin-bottom:12px;}
+  .admin-page{min-height:100vh;background:#060e1a;padding-top:80px;}
+  .admin-badge{background:rgba(201,168,76,.15);color:var(--gold);padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:700;}
+  .admin-inner{max-width:1000px;margin:0 auto;padding:40px;}
+  .admin-tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+  .admin-tab{padding:10px 20px;border-radius:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;border:1px solid rgba(201,168,76,.3);background:transparent;color:var(--text);transition:.2s;}
+  .admin-tab.active,.admin-tab:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .admin-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.2);border-radius:16px;padding:28px;margin-bottom:20px;}
+  .admin-card-title{font-weight:700;margin-bottom:20px;font-size:1.05rem;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .zoom-manage-list{max-height:320px;overflow-y:auto;}
+  .zoom-manage-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+  .zm-name{font-weight:700;font-size:.88rem;}
+  .zm-time{color:var(--text);font-size:.8rem;}
+  .btn-delete{background:rgba(255,80,80,.15);color:#ff8080;border:1px solid rgba(255,80,80,.3);padding:6px 14px;border-radius:6px;font-family:'Cairo',sans-serif;font-size:.8rem;cursor:pointer;transition:.2s;white-space:nowrap;}
+  .btn-delete:hover{background:rgba(255,80,80,.25);}
+  .content-box{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.15);border-radius:12px;padding:20px;margin-bottom:16px;}
+  .content-box h4{font-size:.88rem;font-weight:700;color:var(--gold);margin-bottom:12px;}
+  textarea.form-input{resize:vertical;min-height:80px;line-height:1.6;}
+  .photo-upload-box{border:2px dashed rgba(201,168,76,.3);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:.2s;position:relative;overflow:hidden;}
+  .photo-upload-box:hover{border-color:var(--gold);background:rgba(201,168,76,.05);}
+  .photo-preview{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 auto 10px;display:none;}
+  .photo-preview.show{display:block;}
+  .btn-save{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:8px;color:var(--navy);font-family:'Cairo',sans-serif;font-weight:700;font-size:.9rem;padding:10px 24px;cursor:pointer;transition:.2s;margin-top:14px;}
+  .btn-save:hover{opacity:.9;}
+  .btn-add{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.4);border-radius:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.88rem;padding:9px 20px;cursor:pointer;transition:.2s;margin-top:14px;margin-left:10px;}
+  .btn-add:hover{background:rgba(201,168,76,.25);}
+  .btn-logout{background:transparent;border:1px solid rgba(201,168,76,.4);color:var(--text);padding:8px 18px;border-radius:8px;font-family:'Cairo',sans-serif;font-size:.85rem;cursor:pointer;transition:.2s;}
+  .btn-logout:hover{border-color:var(--gold);color:var(--gold);}
+  .course-edit-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px;margin-bottom:14px;}
+  .course-edit-box h5{font-size:.85rem;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+  
+  /* اضافات استايل الطلاب */
+  .student-list-item { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:8px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .student-info { font-size:.88rem; font-weight:700; }
+  .btn-approve { background:rgba(37,211,102,.15); color:#25d366; border:1px solid rgba(37,211,102,.3); padding:6px 14px; border-radius:6px; font-family:'Cairo',sans-serif; font-size:.8rem; cursor:pointer; transition:.2s; white-space:nowrap; }
+  .btn-approve:hover { background:rgba(37,211,102,.25); }
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  @media(max-width:768px){
+    nav{padding:12px 16px;}
+    .nav-links a:not(:last-child){display:none;}
+    .hero-inner{grid-template-columns:1fr;padding:40px 20px;}
+    .hero-card{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-badge{right:0;bottom:-10px;}
+    section{padding:60px 20px;}
+    .admin-grid{grid-template-columns:1fr;}
+    .dash-inner,.admin-inner{padding:20px 16px;}
+    .contact-bar{padding:32px 20px;}
+    .admin-tabs{gap:5px;}
+    .admin-tab{padding:8px 12px;font-size:.8rem;}
+  }
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/+97474094899" target="_blank" class="wa-float" title="واتساب">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<div id="view-main" class="view active">
+  <nav>
+    <div class="nav-logo" onclick="goTo('view-main')" id="nav-logo-main">Elsayed <span>Mohamed</span> | IELTS</div>
+    <div class="nav-links">
+      <a onclick="scrl('courses')">الكورسات</a>
+      <a onclick="scrl('about')">عن الأستاذ</a>
+      <a onclick="scrl('contact')">تواصل</a>
+      <button class="btn-login" onclick="goTo('view-login')">تسجيل الدخول</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">🎯 متخصص في IELTS منذ أكثر من 10 سنوات</div>
+        <h1 id="hero-title">وصّل <em>Band 7+</em> مع أ. Elsayed Mohamed</h1>
+        <p class="hero-sub" id="hero-sub">كورسات تدريب وتأهيل IELTS احترافية — تغطي كل المهارات الأربعة بمنهج مُثبت وأساليب تدريس حديثة تضمن لك النتيجة اللي تستاهلها.</p>
+        <div class="hero-cta">
+          <a href="https://wa.me/97474094899" target="_blank" class="btn-wa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            تواصل الآن
+          </a>
+          <button class="btn-outline" onclick="scrl('courses')">اكتشف الكورسات</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="score-display">
+          <div class="teacher-avatar-wrap">
+            <img id="hero-photo" class="teacher-avatar-img" src="" alt="">
+            <div id="hero-icon" class="teacher-avatar-icon">👨‍🏫</div>
+          </div>
+          <div style="font-size:1rem;font-weight:700;margin-bottom:4px;" id="hero-tname">أ. Elsayed Mohamed</div>
+          <div style="font-size:.85rem;color:var(--text);">IELTS Expert — Band 9.0</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><div class="stat-num">+500</div><div class="stat-txt">طالب ناجح</div></div>
+          <div class="stat-box"><div class="stat-num" id="stat-exp">10+</div><div class="stat-txt">سنوات خبرة</div></div>
+          <div class="stat-box"><div class="stat-num">4</div><div class="stat-txt">مهارات</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="courses-bg" id="courses">
+    <section>
+      <div class="section-tag">📚 برامجنا التدريبية</div>
+      <h2 class="section-title">كورسات IELTS المتاحة</h2>
+      <p class="section-sub">كل كورس مصمم لتأهيلك بأعلى درجة ممكنة</p>
+      <div class="divider"></div>
+      <div class="courses-grid" id="courses-grid"></div>
+    </section>
+  </div>
+
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img-box">
+        <div class="about-avatar-wrap">
+          <img id="about-photo" class="about-avatar-img" src="" alt="">
+          <span id="about-icon" class="about-avatar-icon">👨‍🏫</span>
+        </div>
+        <div class="about-badge">Band 9.0<br><span style="font-size:.75rem;font-weight:400">IELTS Expert</span></div>
+      </div>
+      <div>
+        <div class="section-tag">👤 نبذة عن الأستاذ</div>
+        <h2 class="section-title" id="about-name">أ. Elsayed Mohamed</h2>
+        <p id="about-bio" style="color:var(--text);line-height:1.7;margin-bottom:20px;font-size:.95rem;">مدرب IELTS متخصص بخبرة تتجاوز 10 سنوات في تدريب الطلاب.</p>
+        <ul class="qual-list" id="qual-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="courses-bg">
+    <section>
+      <div class="section-tag">⭐ آراء الطلاب</div>
+      <h2 class="section-title">قالوا عن الأستاذ Elsayed</h2>
+      <div class="divider"></div>
+      <div class="test-grid">
+        <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">بعد ما درست مع الأستاذ Elsayed وصلت لـ Band 7.5 في Writing — كنت قبل كده بـ 5.5 فقط.</div><div class="test-name">Sarah A.</div><div class="test-score">Band 7.5 — Writing</div></div>
+        <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">الكورس الشامل غيّر أسلوبي كلياً. الأستاذ دايماً متاح ومساعد.</div><div class="test-name">Mohamed K.</div><div class="test-score">Overall Band 7.0</div></div>
+        <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">Crash Course في أسبوعين ورفعت Band من 6 لـ 7 — ما توقعتش!</div><div class="test-name">Nour H.</div><div class="test-score">Band 7.0 — Crash Course</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="contact">
+    <div class="contact-bar">
+      <h2>مهتم بالانضمام؟ تواصل معنا الآن</h2>
+      <p>أرسل رسالة على واتساب وسيرد عليك الأستاذ بكل التفاصيل</p>
+      <span class="wa-number">+974 7409 4899</span>
+      <a href="https://wa.me/97474094899" target="_blank" class="btn-wa" style="display:inline-flex;margin:0 auto;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        ابدأ المحادثة الآن
+      </a>
+    </div>
+  </section>
+  <footer><p id="footer-txt">© 2026 أ. Elsayed Mohamed | IELTS — جميع الحقوق محفوظة</p><p style="margin-top:8px">للتواصل: <a href="https://wa.me/97474094899" style="color:var(--gold);text-decoration:none">+974 7409 4899</a></p></footer>
+</div>
+
+<div id="view-login" class="view">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-logo"><div class="big-i">IELTS</div><p>بوابة الطلاب</p></div>
+      <h2 class="login-title">تسجيل دخول الطالب</h2>
+      <p class="login-sub"> أدخل بياناتك </p>
+      <div class="error-msg" id="s-err">❌ بياناتك غير صحيحة</div>
+      <div class="form-group">
+        <label class="form-label">اسم المستخدم</label>
+        <input type="text" id="s-user" class="form-input" placeholder="username" autocomplete="off">
+        <p class="hint-text"></p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الرقم السري</label>
+        <input type="password" id="s-pass" class="form-input" placeholder="••••••">
+        <p class="hint-text"></p>
+      </div>
+      <button class="btn-submit" onclick="studentLogin()">دخول 🚀</button>
+      <div class="back-link">
+        <a onclick="goTo('view-register')">طلب انضمام</a> &nbsp;|&nbsp; 
+        <a onclick="goBack()">← رجوع</a> &nbsp;|&nbsp; 
+        <a onclick="goTo('view-admin-login')">دخول المدرس</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="view-register" class="view">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-logo"><div class="big-i">IELTS</div><p>طلب انضمام</p></div>
+      <h2 class="login-title">إنشاء حساب جديد</h2>
+      <p class="login-sub">أرسل طلب انضمام للأستاذ</p>
+      <div class="success-msg" id="r-ok">✅ تم إرسال الطلب بنجاح! انتظر موافقة الأستاذ واستلام كلمة المرور.</div>
+      <div class="form-group">
+        <label class="form-label">اسم المستخدم المطلوب</label>
+        <input type="text" id="r-user" class="form-input" placeholder="username" autocomplete="off">
+      </div>
+      <button class="btn-submit" onclick="submitJoinRequest()">إرسال الطلب 🚀</button>
+      <div class="back-link"><a onclick="goTo('view-login')">← لدي حساب بالفعل</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="view-student" class="view">
+  <div class="dashboard-page">
+    <nav>
+      <div class="nav-logo" onclick="goTo('view-main')">Elsayed <span>Mohamed</span> | IELTS</div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span style="font-size:.9rem;">أهلاً، <strong id="s-name-disp" style="color:var(--gold);">طالب</strong></span>
+        <button class="btn-logout" onclick="logout()">خروج</button>
+      </div>
+    </nav>
+    <div class="dash-inner" style="padding-top:100px;">
+      <h2 class="dash-title">🎓 الحصص التفاعلية</h2>
+      <p class="dash-sub">روابط Zoom المجدولة من الأستاذ</p>
+      <div class="zoom-section-title">جلسات Zoom المتاحة</div>
+      <div class="zoom-list" id="s-zoom-list"></div>
+      <div style="margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.08);">
+        <div class="zoom-section-title">تواصل مع الأستاذ</div>
+        <a href="https://wa.me/97474094899" target="_blank" class="btn-wa" style="display:inline-flex;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          تواصل عبر واتساب
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="view-admin-login" class="view">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-logo"><div class="big-i" style="font-size:2rem;">⚙️ Admin</div><p>لوحة تحكم المدرس</p></div>
+      <h2 class="login-title">دخول الأستاذ</h2>
+      <p class="login-sub">حساب الأستاذ</p>
+      <div class="error-msg" id="a-err">❌ بيانات خاطئة</div>
+      <div class="form-group">
+        <label class="form-label">اسم المستخدم</label>
+        <input type="text" id="a-user" class="form-input" placeholder="admin" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label class="form-label">كلمة المرور</label>
+        <input type="password" id="a-pass" class="form-input" placeholder="••••••">
+      </div>
+      <button class="btn-submit" onclick="adminLogin()">دخول لوحة التحكم</button>
+      <div class="back-link"><a onclick="goBack()">← رجوع</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="view-admin" class="view">
+  <div class="admin-page">
+    <nav>
+      <div class="nav-logo" onclick="goTo('view-main')">Elsayed <span>Mohamed</span> | IELTS</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="admin-badge">⚙️ Admin</span>
+        <button class="btn-logout" onclick="logout()">خروج</button>
+      </div>
+    </nav>
+    <div class="admin-inner" style="padding-top:100px;">
+      <h2 class="dash-title">🎛️ لوحة تحكم الأستاذ</h2>
+      <p class="dash-sub" style="margin-bottom:24px;">تحكم في كل محتوى الموقع من هنا</p>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('t-zoom',this)">📹 Zoom</button>
+        <button class="admin-tab" onclick="switchTab('t-site',this)">🌐 الموقع</button>
+        <button class="admin-tab" onclick="switchTab('t-about',this)">👤 عن الأستاذ</button>
+        <button class="admin-tab" onclick="switchTab('t-courses',this)">📚 الكورسات</button>
+        <button class="admin-tab" onclick="switchTab('t-students',this)">👥 الطلاب</button>
+      </div>
+
+      <div id="t-zoom" class="tab-panel active">
+        <div class="admin-grid">
+          <div class="admin-card">
+            <div class="admin-card-title">➕ إضافة رابط Zoom</div>
+            <div class="success-msg" id="zoom-ok">✅ تمت الإضافة!</div>
+            <div class="form-group"><label class="form-label">اسم الحصة</label><input type="text" id="z-name" class="form-input" placeholder="حصة Writing — الأسبوع 3"></div>
+            <div class="form-group"><label class="form-label">رابط Zoom</label><input type="text" id="z-link" class="form-input" placeholder="https://zoom.us/j/..." dir="ltr" style="text-align:left"></div>
+            <div class="form-group"><label class="form-label">التاريخ والوقت</label><input type="datetime-local" id="z-time" class="form-input" dir="ltr" style="text-align:left"></div>
+            <button class="btn-submit" onclick="addZoom()">إضافة الرابط</button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-title">📋 الروابط الحالية (<span id="zoom-cnt">0</span>)</div>
+            <div class="zoom-manage-list" id="a-zoom-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="t-students" class="tab-panel">
+        <div class="admin-grid">
+          <div class="admin-card">
+            <div class="admin-card-title">⏳ طلبات الانضمام المعلقة</div>
+            <div class="zoom-manage-list" id="a-pending-list"></div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-title">➕ إضافة طالب مباشرة</div>
+            <div class="success-msg" id="add-stu-ok">✅ تمت الإضافة!</div>
+            <div class="form-group"><label class="form-label">اسم المستخدم</label><input type="text" id="new-s-user" class="form-input"></div>
+            <div class="form-group"><label class="form-label">كلمة المرور</label><input type="text" id="new-s-pass" class="form-input"></div>
+            <button class="btn-submit" onclick="addStudentDirect()">إضافة وموافقة</button>
+          </div>
+        </div>
+        <div class="admin-card" style="margin-top:20px;">
+          <div class="admin-card-title">✅ الطلاب المعتمدون</div>
+          <div class="zoom-manage-list" id="a-approved-list"></div>
+        </div>
+      </div>
+
+      <div id="t-site" class="tab-panel">
+        <div class="admin-card">
+          <div class="admin-card-title">🌐 إعدادات الموقع</div>
+          <div class="success-msg" id="site-ok">✅ تم الحفظ!</div>
+          <div class="content-box"><h4>اسم الموقع (الشريط العلوي والـ Tab)</h4>
+            <input type="text" id="e-sitename" class="form-input" placeholder="Elsayed Mohamed | IELTS"></div>
+          <div class="content-box"><h4>العنوان الرئيسي في Hero</h4>
+            <input type="text" id="e-herotitle" class="form-input" placeholder="وصّل Band 7+ مع أ. Elsayed Mohamed"></div>
+          <div class="content-box"><h4>النص التعريفي في Hero</h4>
+            <textarea id="e-herosub" class="form-input"></textarea></div>
+          <div class="content-box">
+            <h4>📷 صورة الأستاذ (تظهر في كل أقسام الموقع)</h4>
+            <div class="photo-upload-box" onclick="document.getElementById('ph-input').click()">
+              <input type="file" id="ph-input" accept="image/*" onchange="uploadPhoto(this)" style="display:none">
+              <img id="ph-prev" class="photo-preview" src="" alt="">
+              <div id="ph-placeholder"><div style="font-size:2rem;margin-bottom:8px;">📷</div><div style="font-size:.9rem;font-weight:700;">اضغط لرفع صورة الأستاذ</div><div style="font-size:.78rem;color:var(--text);margin-top:4px;">JPG, PNG — بحد أقصى 5MB</div></div>
+            </div>
+          </div>
+          <button class="btn-save" onclick="saveSite()">💾 حفظ إعدادات الموقع</button>
+        </div>
+      </div>
+
+      <div id="t-about" class="tab-panel">
+        <div class="admin-card">
+          <div class="admin-card-title">👤 تعديل قسم "عن الأستاذ"</div>
+          <div class="success-msg" id="about-ok">✅ تم الحفظ!</div>
+          <div class="content-box"><h4>الاسم الكامل</h4><input type="text" id="e-tname" class="form-input"></div>
+          <div class="content-box"><h4>سنوات الخبرة (مثال: 10+)</h4><input type="text" id="e-exp" class="form-input"></div>
+          <div class="content-box"><h4>النبذة التعريفية</h4><textarea id="e-bio" class="form-input" rows="5"></textarea></div>
+          <div class="content-box"><h4>المؤهلات — كل سطر نقطة مستقلة</h4><textarea id="e-qual" class="form-input" rows="8"></textarea></div>
+          <button class="btn-save" onclick="saveAbout()">💾 حفظ قسم عن الأستاذ</button>
+        </div>
+      </div>
+
+      <div id="t-courses" class="tab-panel">
+        <div class="admin-card">
+          <div class="admin-card-title">📚 إدارة الكورسات</div>
+          <div class="success-msg" id="courses-ok">✅ تم حفظ الكورسات!</div>
+          <div id="courses-editor"></div>
+          <button class="btn-add" onclick="addCourseSlot()">➕ إضافة كورس</button>
+          <button class="btn-save" onclick="saveCourses()">💾 حفظ الكورسات</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA & DEFAULTS ───────────────────────────────────────────
+const DEF = {
+  siteName:'Elsayed Mohamed | IELTS',
+  heroTitle:'وصّل Band 7+ مع أ. Elsayed Mohamed',
+  heroSub:'كورسات تدريب وتأهيل IELTS احترافية — تغطي كل المهارات الأربعة بمنهج مُثبت وأساليب تدريس حديثة تضمن لك النتيجة اللي تستاهلها.',
+  teacherName:'أ. Elsayed Mohamed',
+  expYears:'10+',
+  aboutBio:'مدرب IELTS متخصص بخبرة تتجاوز 10 سنوات في تدريب الطلاب على اختبارات اللغة الإنجليزية. حقق مئات الطلاب أهدافهم على يديه وانتقلوا إلى مراحل أفضل في مسيرتهم الأكاديمية والمهنية.',
+  qualList:['شهادة تدريس IELTS معتمدة دولياً','خبرة +10 سنوات في تدريس اللغة الإنجليزية','أكثر من 500 طالب ناجح حصلوا على Band 7+','منهج تدريب مُطوَّر ومُحدَّث باستمرار','جلسات تفاعلية مباشرة عبر Zoom','متابعة فردية وتقييم أداء دوري','مواد تدريبية حصرية وبنوك أسئلة شاملة'],
+  teacherPhoto:'',
+  courses:[
+    {icon:'✍️',title:'Writing — الكتابة',desc:'إتقان Task 1 و Task 2 مع نماذج Band 8+ وتدريب مكثف على البنية والمفردات.',price:'تواصل للسعر',note:'واتساب'},
+    {icon:'🎧',title:'Listening — الاستماع',desc:'استراتيجيات الاستماع الذكية مع مواد صوتية أصيلة لكل أنواع الأسئلة.',price:'تواصل للسعر',note:'واتساب'},
+    {icon:'📖',title:'Reading — القراءة',desc:'تقنيات Skimming & Scanning مع ممارسة مكثفة على نصوص Academic و General.',price:'تواصل للسعر',note:'واتساب'},
+    {icon:'🎤',title:'Speaking — المحادثة',desc:'تحضير شامل للـ 3 Parts مع تسجيل وتحليل الأداء وتقوية النطق.',price:'تواصل للسعر',note:'واتساب'},
+    {icon:'🏆',title:'كورس شامل (Full Prep)',desc:'يغطي المهارات الأربعة + Vocabulary + Grammar المتقدم.',price:'الأفضل قيمة',note:'تواصل معنا'},
+    {icon:'⚡',title:'Crash Course مكثف',desc:'برنامج مكثف لرفع الدرجة في وقت قياسي للمتقدمين لاختبار قريب.',price:'للمستعجلين',note:'تواصل معنا'}
+  ],
+  zoomLinks:[],
+  students:[]
+};
+
+function ld(k){try{const v=localStorage.getItem('ielts_'+k);return v?JSON.parse(v):null;}catch{return null;}}
+function sv(k,v){try{localStorage.setItem('ielts_'+k,JSON.stringify(v));}catch{}}
+
+const D={
+  siteName:    ld('siteName')    ||DEF.siteName,
+  heroTitle:   ld('heroTitle')   ||DEF.heroTitle,
+  heroSub:     ld('heroSub')     ||DEF.heroSub,
+  teacherName: ld('teacherName') ||DEF.teacherName,
+  expYears:    ld('expYears')    ||DEF.expYears,
+  aboutBio:    ld('aboutBio')    ||DEF.aboutBio,
+  qualList:    ld('qualList')    ||DEF.qualList,
+  teacherPhoto:ld('teacherPhoto')||DEF.teacherPhoto,
+  courses:     ld('courses')     ||DEF.courses,
+  zoomLinks:   ld('zoomLinks')   ||DEF.zoomLinks,
+  students:    ld('students')    ||DEF.students
+};
+
+// ─── NAVIGATION (History API) ──────────────────────────────────
+function goTo(id){
+  window.history.pushState({view:id},'','#'+id);
+  _show(id);
+}
+function goBack(){window.history.back();}
+
+window.addEventListener('popstate',function(e){
+  _show(e.state&&e.state.view?e.state.view:'view-main');
+});
+window.history.replaceState({view:'view-main'},'','#view-main');
+
+function _show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='view-main') applyContent();
+  if(id==='view-student') renderStudZoom();
+  if(id==='view-admin'){renderAdminZoom();fillForms();renderCoursesEd();renderAdminStudents();}
+}
+
+function scrl(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+// ─── APPLY CONTENT ─────────────────────────────────────────────
+function applyContent(){
+  // Site name
+  const nm=D.siteName;
+  document.getElementById('page-title').textContent=nm;
+  document.getElementById('nav-logo-main').innerHTML=nm.replace('|','<span> |</span>');
+  document.getElementById('footer-txt').textContent='© 2026 '+nm+' — جميع الحقوق محفوظة';
+  // Hero
+  document.getElementById('hero-title').textContent=D.heroTitle;
+  document.getElementById('hero-sub').textContent=D.heroSub;
+  // Teacher
+  document.getElementById('about-name').textContent=D.teacherName;
+  document.getElementById('hero-tname').textContent=D.teacherName;
+  document.getElementById('stat-exp').textContent=D.expYears;
+  document.getElementById('about-bio').textContent=D.aboutBio;
+  // Qual list
+  document.getElementById('qual-list').innerHTML=D.qualList.map(q=>`<li>${q}</li>`).join('');
+  // Photo
+  applyPhoto();
+  // Courses
+  renderCourses();
+}
+
+function applyPhoto(){
+  const ph=D.teacherPhoto;
+  const hi=document.getElementById('hero-photo'),hic=document.getElementById('hero-icon');
+  const ai=document.getElementById('about-photo'),aic=document.getElementById('about-icon');
+  if(ph){
+    hi.src=ph;hi.style.display='block';hic.style.display='none';
+    ai.src=ph;ai.style.display='block';aic.style.display='none';
+  } else {
+    hi.style.display='none';hic.style.display='flex';
+    ai.style.display='none';aic.style.display='flex';
+  }
+}
+
+function renderCourses(){
+  document.getElementById('courses-grid').innerHTML=D.courses.map(c=>`
+    <div class="course-card">
+      <div class="course-icon">${c.icon}</div>
+      <div class="course-title">${c.title}</div>
+      <div class="course-desc">${c.desc}</div>
+      <div class="course-price">${c.price} <span>/ ${c.note}</span></div>
+    </div>`).join('');
+}
+
+// ─── STUDENTS & LOGIN LOGIC ────────────────────────────────────
+function submitJoinRequest(){
+  const u=document.getElementById('r-user').value.trim();
+  if(!u) return alert('أدخل اسم المستخدم');
+  if(D.students.find(s=>s.username===u)) return alert('اسم المستخدم مسجل مسبقاً، اختر اسماً آخر.');
+  
+  D.students.push({id:Date.now(), username:u, password:'', status:'pending'});
+  sv('students',D.students);
+  document.getElementById('r-user').value='';
+  flash('r-ok');
+}
+
+function studentLogin(){
+  const u=document.getElementById('s-user').value.trim();
+  const p=document.getElementById('s-pass').value.trim();
+  const err=document.getElementById('s-err');
+  
+  const student = D.students.find(s=>s.username===u && s.password===p && s.status==='approved');
+  
+  if(student){
+    err.style.display='none';
+    document.getElementById('s-name-disp').textContent=u;
+    goTo('view-student');
+  } else {
+    err.style.display='block';
+    err.textContent='❌ بياناتك غير صحيحة، أو أن الأستاذ لم يوافق على طلبك بعد.';
+  }
+}
+
+function renderAdminStudents(){
+  const pend = document.getElementById('a-pending-list');
+  const appr = document.getElementById('a-approved-list');
+  
+  const pending = D.students.filter(s=>s.status==='pending');
+  const approved = D.students.filter(s=>s.status==='approved');
+
+  if(pending.length===0) pend.innerHTML = '<div class="empty-zoom" style="padding:20px;">لا توجد طلبات معلقة</div>';
+  else pend.innerHTML = pending.map(s=>`
+    <div class="student-list-item">
+      <div class="student-info">👤 ${s.username}</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" id="pass-${s.id}" class="form-input" placeholder="تعيين كلمة مرور" style="width:130px;padding:6px 10px;font-size:.8rem;margin:0;">
+        <button class="btn-approve" onclick="approveStudent(${s.id})">قبول</button>
+        <button class="btn-delete" onclick="deleteStudent(${s.id})">رفض</button>
+      </div>
+    </div>`).join('');
+
+  if(approved.length===0) appr.innerHTML = '<div class="empty-zoom" style="padding:20px;">لا يوجد طلاب معتمدين</div>';
+  else appr.innerHTML = approved.map(s=>`
+    <div class="student-list-item">
+      <div class="student-info">👤 ${s.username} <span style="color:var(--gold);font-size:.75rem;margin-right:10px;">(كلمة المرور: ${s.password})</span></div>
+      <button class="btn-delete" onclick="deleteStudent(${s.id})">حذف</button>
+    </div>`).join('');
+}
+
+function approveStudent(id){
+  const pass = document.getElementById('pass-'+id).value.trim();
+  if(!pass) return alert('يرجى تعيين كلمة مرور للطالب لكي يتمكن من الدخول');
+  const st = D.students.find(s=>s.id===id);
+  if(st){
+    st.status='approved';
+    st.password=pass;
+    sv('students',D.students);
+    renderAdminStudents();
+  }
+}
+
+function deleteStudent(id){
+  if(!confirm('هل أنت متأكد من حذف/رفض هذا الطالب؟')) return;
+  D.students = D.students.filter(s=>s.id!==id);
+  sv('students',D.students);
+  renderAdminStudents();
+}
+
+function addStudentDirect(){
+  const u=document.getElementById('new-s-user').value.trim();
+  const p=document.getElementById('new-s-pass').value.trim();
+  if(!u||!p) return alert('يرجى إدخال اسم المستخدم وكلمة المرور');
+  if(D.students.find(s=>s.username===u)) return alert('اسم المستخدم مسجل مسبقاً');
+  D.students.push({id:Date.now(), username:u, password:p, status:'approved'});
+  sv('students',D.students);
+  document.getElementById('new-s-user').value='';
+  document.getElementById('new-s-pass').value='';
+  flash('add-stu-ok');
+  renderAdminStudents();
+}
+
+// ─── ADMIN LOGIN ───────────────────────────────────────────────
+function adminLogin(){
+  const u=document.getElementById('a-user').value.trim();
+  const p=document.getElementById('a-pass').value.trim();
+  const err=document.getElementById('a-err');
+  if(u==='admin'&&p==='181979'){err.style.display='none';goTo('view-admin');}
+  else{err.style.display='block';}
+}
+
+function logout(){
+  document.getElementById('s-user').value='';
+  document.getElementById('s-pass').value='';
+  document.getElementById('a-user').value='';
+  document.getElementById('a-pass').value='';
+  window.history.pushState({view:'view-main'},'','#view-main');
+  _show('view-main');
+}
+
+// ─── ADMIN TABS ────────────────────────────────────────────────
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── ZOOM ──────────────────────────────────────────────────────
+function addZoom(){
+  const name=document.getElementById('z-name').value.trim();
+  const link=document.getElementById('z-link').value.trim();
+  const time=document.getElementById('z-time').value;
+  if(!name||!link){alert('يرجى إدخال الاسم والرابط');return;}
+  D.zoomLinks.push({id:Date.now(),name,link,time});
+  sv('zoomLinks',D.zoomLinks);
+  document.getElementById('z-name').value='';
+  document.getElementById('z-link').value='';
+  document.getElementById('z-time').value='';
+  flash('zoom-ok');renderAdminZoom();
+}
+
+function delZoom(id){
+  D.zoomLinks=D.zoomLinks.filter(z=>z.id!==id);
+  sv('zoomLinks',D.zoomLinks);renderAdminZoom();
+}
+
+function renderStudZoom(){
+  const el=document.getElementById('s-zoom-list');
+  if(!D.zoomLinks.length){
+    el.innerHTML=`<div class="empty-zoom"><div class="icon">📅</div><div>لا توجد حصص مجدولة حالياً<br><span style="font-size:.8rem">سيضيف الأستاذ الروابط قريباً</span></div></div>`;return;}
+  el.innerHTML=D.zoomLinks.map(z=>`<div class="zoom-item"><div><div class="zoom-name">📹 ${z.name}</div><div class="zoom-time">${z.time?fmtDT(z.time):'الوقت يُحدد لاحقاً'}</div></div><a href="${z.link}" target="_blank" class="btn-zoom">انضم للحصة</a></div>`).join('');
+}
+
+function renderAdminZoom(){
+  const el=document.getElementById('a-zoom-list');
+  document.getElementById('zoom-cnt').textContent=D.zoomLinks.length;
+  if(!D.zoomLinks.length){el.innerHTML=`<div class="empty-zoom" style="padding:30px;"><div class="icon">📅</div><div style="font-size:.85rem">لا توجد روابط بعد</div></div>`;return;}
+  el.innerHTML=D.zoomLinks.map(z=>`<div class="zoom-manage-item"><div><div class="zm-name">${z.name}</div><div class="zm-time">${z.time?fmtDT(z.time):'بدون وقت'}</div></div><button class="btn-delete" onclick="delZoom(${z.id})">حذف</button></div>`).join('');
+}
+
+// ─── SITE SETTINGS ─────────────────────────────────────────────
+function fillForms(){
+  document.getElementById('e-sitename').value=D.siteName;
+  document.getElementById('e-herotitle').value=D.heroTitle;
+  document.getElementById('e-herosub').value=D.heroSub;
+  document.getElementById('e-tname').value=D.teacherName;
+  document.getElementById('e-exp').value=D.expYears;
+  document.getElementById('e-bio').value=D.aboutBio;
+  document.getElementById('e-qual').value=D.qualList.join('\n');
+  if(D.teacherPhoto){
+    const p=document.getElementById('ph-prev');
+    p.src=D.teacherPhoto;p.classList.add('show');
+    document.getElementById('ph-placeholder').style.display='none';
+  }
+}
+
+function saveSite(){
+  D.siteName =document.getElementById('e-sitename').value.trim()||D.siteName;
+  D.heroTitle=document.getElementById('e-herotitle').value.trim()||D.heroTitle;
+  D.heroSub  =document.getElementById('e-herosub').value.trim()  ||D.heroSub;
+  sv('siteName',D.siteName);sv('heroTitle',D.heroTitle);sv('heroSub',D.heroSub);
+  if(D.teacherPhoto) sv('teacherPhoto',D.teacherPhoto);
+  flash('site-ok');
+}
+
+function saveAbout(){
+  D.teacherName=document.getElementById('e-tname').value.trim()||D.teacherName;
+  D.expYears   =document.getElementById('e-exp').value.trim()  ||D.expYears;
+  D.aboutBio   =document.getElementById('e-bio').value.trim()  ||D.aboutBio;
+  D.qualList   =document.getElementById('e-qual').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  sv('teacherName',D.teacherName);sv('expYears',D.expYears);
+  sv('aboutBio',D.aboutBio);sv('qualList',D.qualList);
+  flash('about-ok');
+}
+
+// ─── COURSES EDITOR ────────────────────────────────────────────
+function renderCoursesEd(){
+  document.getElementById('courses-editor').innerHTML=D.courses.map((c,i)=>`
+    <div class="course-edit-box">
+      <h5>كورس ${i+1} <button onclick="removeCourse(${i})" style="background:rgba(255,80,80,.15);color:#ff8080;border:1px solid rgba(255,80,80,.3);border-radius:4px;padding:2px 8px;font-size:.75rem;cursor:pointer;">حذف</button></h5>
+      <div style="display:grid;grid-template-columns:60px 1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div><label class="form-label" style="font-size:.75rem;">أيقونة</label><input class="form-input" id="ci-${i}" value="${c.icon}" style="text-align:center;font-size:1.3rem;padding:8px;"></div>
+        <div><label class="form-label" style="font-size:.75rem;">السعر</label><input class="form-input" id="cp-${i}" value="${c.price}"></div>
+        <div><label class="form-label" style="font-size:.75rem;">الملاحظة</label><input class="form-input" id="cn-${i}" value="${c.note}"></div>
+      </div>
+      <label class="form-label" style="font-size:.75rem;">اسم الكورس</label>
+      <input class="form-input" id="ct-${i}" value="${c.title}" style="margin-bottom:8px;">
+      <label class="form-label" style="font-size:.75rem;">الوصف</label>
+      <textarea class="form-input" id="cd-${i}" rows="2">${c.desc}</textarea>
+    </div>`).join('');
+}
+
+function saveCourses(){
+  D.courses=D.courses.map((_,i)=>({
+    icon: document.getElementById(`ci-${i}`)?.value||DEF.courses[0].icon,
+    title:document.getElementById(`ct-${i}`)?.value||D.courses[i].title,
+    desc: document.getElementById(`cd-${i}`)?.value||D.courses[i].desc,
+    price:document.getElementById(`cp-${i}`)?.value||D.courses[i].price,
+    note: document.getElementById(`cn-${i}`)?.value||D.courses[i].note,
+  }));
+  sv('courses',D.courses);renderCoursesEd();flash('courses-ok');
+}
+
+function addCourseSlot(){
+  // Capture current edits first
+  D.courses=D.courses.map((_,i)=>({
+    icon: document.getElementById(`ci-${i}`)?.value||'📌',
+    title:document.getElementById(`ct-${i}`)?.value||D.courses[i].title,
+    desc: document.getElementById(`cd-${i}`)?.value||D.courses[i].desc,
+    price:document.getElementById(`cp-${i}`)?.value||D.courses[i].price,
+    note: document.getElementById(`cn-${i}`)?.value||D.courses[i].note,
+  }));
+  D.courses.push({icon:'📌',title:'كورس جديد',desc:'أدخل وصف الكورس هنا',price:'تواصل للسعر',note:'واتساب'});
+  renderCoursesEd();
+}
+
+function removeCourse(i){
+  if(D.courses.length<=1){alert('لازم يبقى في كورس واحد على الأقل');return;}
+  D.courses.splice(i,1);sv('courses',D.courses);renderCoursesEd();
+}
+
+// ─── PHOTO UPLOAD ──────────────────────────────────────────────
+function uploadPhoto(input){
+  const file=input.files[0];
+  if(!file) return;
+  if(file.size>5*1024*1024){alert('الصورة أكبر من 5MB');return;}
+  const r=new FileReader();
+  r.onload=function(e){
+    D.teacherPhoto=e.target.result;
+    const p=document.getElementById('ph-prev');
+    p.src=e.target.result;p.classList.add('show');
+    document.getElementById('ph-placeholder').style.display='none';
+  };
+  r.readAsDataURL(file);
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────
+function fmtDT(dt){try{return new Date(dt).toLocaleString('ar-QA',{dateStyle:'medium',timeStyle:'short'});}catch{return dt;}}
+function flash(id){const e=document.getElementById(id);if(!e)return;e.style.display='block';setTimeout(()=>e.style.display='none',3000);}
+
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;
+  const a=document.querySelector('.view.active');
+  if(!a)return;
+  if(a.id==='view-login')studentLogin();
+  if(a.id==='view-admin-login')adminLogin();
+});
+
+// ─── INIT ─────────────────────────────────────────────────────
+applyContent();
+</script>
+</body>
+</html>
